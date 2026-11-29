@@ -30,7 +30,7 @@
 
     [hidden] { display: none !important; }
     a { color: inherit; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
     :is(h1, h2):focus { outline: none; }
     p, h1, h2 { margin: 0; }
 
@@ -99,8 +99,8 @@
       overflow: visible;
     }
 
-    .occasion { font-size: clamp(1.25rem, 5cqw, 2rem); line-height: 1.15; }
-    .stamp { margin: .45rem 0 1.4rem; color: var(--muted); font-size: 1.12rem; }
+    .class-line { font-size: clamp(.58rem, 1.65cqw, .66rem); letter-spacing: .19em; }
+    .stamp { margin: .6rem 0 1.4rem; color: var(--muted); font-size: 1.12rem; }
 
     .button {
       display: inline-flex;
@@ -151,6 +151,30 @@
     .count-label { font-size: clamp(.51rem, 1.9cqw, .65rem); letter-spacing: .09em; color: var(--muted); }
     .count-status { margin: .25rem 0 1.45rem; font-size: 1.32rem; }
     .count-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
+    .celebrate-action {
+      margin-top: .65rem;
+      min-height: 44px;
+      padding: 0 .55rem;
+      border: 0;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font: 500 .76rem var(--sans);
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+
+    .celebrate-action:hover { color: var(--ink); }
+    .confetti {
+      position: fixed;
+      z-index: 2;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .confetti-piece { position: absolute; width: 5px; height: 9px; }
+    .confetti-piece:nth-child(3n) { width: 6px; height: 6px; border-radius: 50%; }
 
     .steps { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(.6rem, 3vw, 1.35rem); }
     .steps a {
@@ -183,8 +207,19 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .panel[data-revealed] .frame > * { animation: arrive .48s ease-out both; }
+      .panel[data-revealed] .frame > * { animation: arrive .45s ease-out both; }
+      .panel[data-revealed] .headline { animation-delay: 40ms; }
+      .panel[data-revealed] .heartbeat ~ * { animation-delay: 110ms; }
+      .panel[data-revealed] .heartbeat-trace {
+        stroke-dasharray: 1;
+        animation: draw-heartbeat .88s .12s ease-out both;
+      }
+
+      .button { transition: background .2s ease, color .2s ease, transform .2s ease; }
+      .button:hover { transform: translateY(-2px); }
+
       @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes draw-heartbeat { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
     }
   </style>
 </head>
@@ -195,10 +230,10 @@
         <p class="eyebrow">You’re invited to my</p>
         <h1 class="headline" id="welcome-title" tabindex="-1"><span>Graduation</span> <em>Lunch</em></h1>
         <svg class="heartbeat" viewBox="0 0 408 54" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2 16c73 34 118 12 160 13l5-7 8 13 8-29 5 45 7-28 5 11 5-5c52-3 94 27 173-6"/>
+          <path class="heartbeat-trace" pathLength="1" d="M2 16c73 34 118 12 160 13l5-7 8 13 8-29 5 45 7-28 5 11 5-5c52-3 94 27 173-6"/>
           <circle cx="390" cy="19" r="13"/><circle cx="390" cy="19" r="7" stroke-width="1.4"/><circle cx="390" cy="19" r="3.7" fill="currentColor" stroke="none"/>
         </svg>
-        <p class="occasion">Celebrating my medical graduation</p>
+        <p class="eyebrow class-line">Medicine · Class of 2026</p>
         <p class="stamp"><time datetime="2026-12-11">Friday, 11 December 2026</time></p>
         <a class="button" href="#invitation">Open the invitation <span aria-hidden="true">↗</span></a>
       </div>
@@ -209,7 +244,7 @@
         <p class="eyebrow">You’re invited to my</p>
         <h2 class="headline" id="invitation-title" tabindex="-1"><span>Graduation</span> <em>Lunch</em></h2>
         <svg class="heartbeat" viewBox="0 0 408 54" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2 16c73 34 118 12 160 13l5-7 8 13 8-29 5 45 7-28 5 11 5-5c52-3 94 27 173-6"/>
+          <path class="heartbeat-trace" pathLength="1" d="M2 16c73 34 118 12 160 13l5-7 8 13 8-29 5 45 7-28 5 11 5-5c52-3 94 27 173-6"/>
           <circle cx="390" cy="19" r="13"/><circle cx="390" cy="19" r="7" stroke-width="1.4"/><circle cx="390" cy="19" r="3.7" fill="currentColor" stroke="none"/>
         </svg>
         <p class="date"><time datetime="2026-12-11T13:00:00+03:00" id="event-time">Friday, 11th December</time></p>
@@ -242,6 +277,7 @@
           <a class="button" href="tel:+254704241557">Call to RSVP</a>
           <a class="button secondary" href="#invitation">Back to the invitation</a>
         </div>
+        <button class="celebrate-action" type="button" hidden>Celebrate again</button>
       </div>
     </section>
 
@@ -251,13 +287,54 @@
       <a href="#countdown">Countdown</a>
     </nav>
   </main>
+  <div class="confetti" aria-hidden="true"></div>
 
   <script>
     const panels = Array.from(document.querySelectorAll('.panel'));
     const stepLinks = document.querySelectorAll('.steps a');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const confetti = document.querySelector('.confetti');
+    const celebrateButton = document.querySelector('.celebrate-action');
+    let visiblePanel;
+
+    function syncMotionPreference() {
+      celebrateButton.hidden = reducedMotion.matches;
+      if (reducedMotion.matches) confetti.replaceChildren();
+    }
+
+    function celebrate(panel) {
+      if (reducedMotion.matches) return;
+
+      confetti.replaceChildren();
+      const colours = ['#284e72', '#6f9fc6', '#a8cee8', '#c3a974'];
+      const { top, left, width } = panel.getBoundingClientRect();
+      const rise = Math.min(90, width * .22);
+
+      for (let index = 0; index < 34; index += 1) {
+        const side = index % 2 === 0 ? -1 : 1;
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.style.backgroundColor = colours[index % colours.length];
+        piece.style.left = `${left + width * (.5 + side * .29)}px`;
+        piece.style.top = `${Math.max(48, top + Math.min(145, width * .34))}px`;
+        confetti.append(piece);
+
+        const drift = side * (20 + Math.random() * Math.min(150, width * .34));
+        const fall = 100 + Math.random() * 195;
+        const spin = side * (190 + Math.random() * 300);
+        const flight = piece.animate([
+          { transform: 'translate(0, 0) scale(.45)', opacity: 0 },
+          { transform: `translate(${drift * .55}px, ${-rise * Math.random()}px) rotate(${spin * .35}deg)`, opacity: .9, offset: .32 },
+          { transform: `translate(${drift}px, ${fall}px) rotate(${spin}deg)`, opacity: 0 },
+        ], { duration: 1000 + Math.random() * 800, delay: Math.random() * 160, easing: 'ease-out' });
+        flight.onfinish = () => piece.remove();
+      }
+    }
 
     function revealPanel({ focus = false } = {}) {
       const active = panels.find((panel) => `#${panel.id}` === window.location.hash) || panels[0];
+      const openingInvitation = visiblePanel?.id === 'welcome' && active.id === 'invitation';
+      visiblePanel = active;
 
       for (const panel of panels) {
         panel.hidden = panel !== active;
@@ -274,10 +351,15 @@
 
       if (focus) {
         active.querySelector('h1, h2').focus({ preventScroll: true });
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
+
+      if (openingInvitation) celebrate(active);
     }
 
+    syncMotionPreference();
+    reducedMotion.addEventListener('change', syncMotionPreference);
+    celebrateButton.addEventListener('click', () => celebrate(visiblePanel));
     revealPanel();
     window.addEventListener('hashchange', () => revealPanel({ focus: true }));
 
