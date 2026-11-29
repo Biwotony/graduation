@@ -56,6 +56,7 @@
     }
 
     .frame {
+      position: relative;
       display: grid;
       justify-items: center;
       align-content: center;
@@ -89,6 +90,16 @@
       font-size: clamp(4.6rem, 21cqw, 8rem);
       font-weight: 500;
       line-height: .76;
+    }
+
+    .gown {
+      position: absolute;
+      top: clamp(2.55rem, 10cqw, 4rem);
+      left: 50%;
+      width: clamp(2.55rem, 12cqw, 3.6rem);
+      height: auto;
+      color: var(--frame);
+      translate: -50% 0;
     }
 
     .heartbeat {
@@ -152,19 +163,19 @@
     .count-status { margin: .25rem 0 1.45rem; font-size: 1.32rem; }
     .count-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
     .celebrate-action {
-      margin-top: .65rem;
       min-height: 44px;
-      padding: 0 .55rem;
+      padding: 0 .45rem;
       border: 0;
       color: var(--muted);
       background: transparent;
       cursor: pointer;
-      font: 500 .76rem var(--sans);
+      font: 600 .76rem var(--sans);
       text-decoration: underline;
       text-underline-offset: .2em;
     }
 
     .celebrate-action:hover { color: var(--ink); }
+    #countdown .celebrate-action { margin-top: .65rem; }
     .confetti {
       position: fixed;
       z-index: 2;
@@ -173,8 +184,9 @@
       pointer-events: none;
     }
 
-    .confetti-piece { position: absolute; width: 5px; height: 9px; }
-    .confetti-piece:nth-child(3n) { width: 6px; height: 6px; border-radius: 50%; }
+    .confetti-piece { position: absolute; width: 9px; height: 14px; }
+    .confetti-piece:nth-child(3n) { width: 11px; height: 11px; border-radius: 50%; }
+    .confetti-piece:nth-child(4n) { width: 6px; height: 16px; border-radius: 2px; }
 
     .steps { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(.6rem, 3vw, 1.35rem); }
     .steps a {
@@ -241,6 +253,11 @@
 
     <section class="panel" id="invitation" aria-labelledby="invitation-title">
       <div class="frame">
+        <svg class="gown" viewBox="0 0 68 62" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path fill="#d9e9f6" d="M24 9l-11 7L3 40l12 6 7-13-3 26h30l-3-26 7 13 12-6-10-24-11-7-10 5z"/>
+          <path fill="#accce4" d="M24 9l10 5 10-5-4 12-6 8-6-8z"/>
+          <path d="M34 29v30M27 31l-3 28m17-28 3 28M6 35l11 6m34 0 11-6"/>
+        </svg>
         <p class="eyebrow">You’re invited to my</p>
         <h2 class="headline" id="invitation-title" tabindex="-1"><span>Graduation</span> <em>Lunch</em></h2>
         <svg class="heartbeat" viewBox="0 0 408 54" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -259,6 +276,7 @@
         <p class="eyebrow">RSVP</p>
         <a class="detail-link phone" href="tel:+254704241557">0704 241 557</a>
         <a class="button secondary after-details" href="#countdown">See the countdown <span aria-hidden="true">→</span></a>
+        <button class="celebrate-action" type="button" hidden>Play confetti</button>
       </div>
     </section>
 
@@ -294,46 +312,67 @@
     const stepLinks = document.querySelectorAll('.steps a');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const confetti = document.querySelector('.confetti');
-    const celebrateButton = document.querySelector('.celebrate-action');
+    const celebrateButtons = document.querySelectorAll('.celebrate-action');
     let visiblePanel;
+    let confettiCleanup;
 
-    function syncMotionPreference() {
-      celebrateButton.hidden = reducedMotion.matches;
-      if (reducedMotion.matches) confetti.replaceChildren();
+    function clearConfetti() {
+      window.clearTimeout(confettiCleanup);
+      confetti.replaceChildren();
     }
 
-    function celebrate(panel) {
-      if (reducedMotion.matches) return;
+    function celebrate(panel, { interactive = false } = {}) {
+      const staticConfetti = reducedMotion.matches;
+      if (staticConfetti && !interactive) return;
 
-      confetti.replaceChildren();
-      const colours = ['#284e72', '#6f9fc6', '#a8cee8', '#c3a974'];
+      clearConfetti();
+      const colours = ['#111111', '#d89b0f', '#f1c044', '#165ad4', '#278fea'];
       const { top, left, width } = panel.getBoundingClientRect();
-      const rise = Math.min(90, width * .22);
+      const centre = left + width / 2;
+      const startY = Math.max(70, top + Math.min(170, width * .36));
+      const spread = Math.min(window.innerWidth / 2 - 16, width * .63);
+      const rise = Math.min(135, width * .31);
+      const particleCount = staticConfetti ? 30 : 70;
 
-      for (let index = 0; index < 34; index += 1) {
+      for (let index = 0; index < particleCount; index += 1) {
         const side = index % 2 === 0 ? -1 : 1;
         const piece = document.createElement('span');
         piece.className = 'confetti-piece';
         piece.style.backgroundColor = colours[index % colours.length];
-        piece.style.left = `${left + width * (.5 + side * .29)}px`;
-        piece.style.top = `${Math.max(48, top + Math.min(145, width * .34))}px`;
-        confetti.append(piece);
+        const startX = centre + side * width * (.19 + Math.random() * .1);
+        const endX = centre + side * spread * (.2 + Math.random() * .8);
+        const spin = side * (180 + Math.random() * 480);
 
-        const drift = side * (20 + Math.random() * Math.min(150, width * .34));
-        const fall = 100 + Math.random() * 195;
-        const spin = side * (190 + Math.random() * 300);
+        if (staticConfetti) {
+          piece.style.left = `${endX}px`;
+          piece.style.top = `${Math.max(12, startY - rise + Math.random() * (rise + 65))}px`;
+          piece.style.transform = `rotate(${spin}deg)`;
+          confetti.append(piece);
+          continue;
+        }
+
+        piece.style.left = `${startX}px`;
+        piece.style.top = `${startY}px`;
+        confetti.append(piece);
+        const drift = endX - startX;
+        const lift = Math.min(startY - 12, rise * (.38 + Math.random() * .62));
+        const fall = 155 + Math.random() * 270;
         const flight = piece.animate([
-          { transform: 'translate(0, 0) scale(.45)', opacity: 0 },
-          { transform: `translate(${drift * .55}px, ${-rise * Math.random()}px) rotate(${spin * .35}deg)`, opacity: .9, offset: .32 },
+          { transform: 'translate(0, 0) scale(.55)', opacity: 0 },
+          { transform: `translate(${drift * .72}px, ${-lift}px) rotate(${spin * .3}deg)`, opacity: 1, offset: .24 },
+          { transform: `translate(${drift * .92}px, ${fall * .34}px) rotate(${spin * .7}deg)`, opacity: 1, offset: .68 },
           { transform: `translate(${drift}px, ${fall}px) rotate(${spin}deg)`, opacity: 0 },
-        ], { duration: 1000 + Math.random() * 800, delay: Math.random() * 160, easing: 'ease-out' });
+        ], { duration: 2300 + Math.random() * 800, delay: 130 + Math.random() * 300, fill: 'backwards' });
         flight.onfinish = () => piece.remove();
       }
+
+      if (staticConfetti) confettiCleanup = window.setTimeout(clearConfetti, 3000);
     }
 
     function revealPanel({ focus = false } = {}) {
       const active = panels.find((panel) => `#${panel.id}` === window.location.hash) || panels[0];
-      const openingInvitation = visiblePanel?.id === 'welcome' && active.id === 'invitation';
+      const changedPanel = visiblePanel !== active;
+      if (changedPanel) clearConfetti();
       visiblePanel = active;
 
       for (const panel of panels) {
@@ -354,12 +393,14 @@
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
-      if (openingInvitation) celebrate(active);
+      if (changedPanel && active.id === 'invitation') celebrate(active);
     }
 
-    syncMotionPreference();
-    reducedMotion.addEventListener('change', syncMotionPreference);
-    celebrateButton.addEventListener('click', () => celebrate(visiblePanel));
+    reducedMotion.addEventListener('change', clearConfetti);
+    for (const button of celebrateButtons) {
+      button.hidden = false;
+      button.addEventListener('click', () => celebrate(visiblePanel, { interactive: true }));
+    }
     revealPanel();
     window.addEventListener('hashchange', () => revealPanel({ focus: true }));
 
