@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf3fa">
+  <meta name="description" content="You're invited to my graduation lunch on Friday, 11 December 2026, at 1 PM.">
+  <title>Graduation Lunch | 11 December 2026</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #102a45;
+      --muted: #41617b;
+      --paper: #edf6fd;
+      --frame: #2b5271;
+      --rule: #7e9eb8;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 50% 0%, #f5faff 0%, #e4eff8 65%, #dbe9f5 100%) fixed;
+      font-family: var(--serif);
+      font-weight: 400;
+    }
+
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    :is(h1, h2):focus { outline: none; }
+    p, h1, h2 { margin: 0; }
+
+    main {
+      display: grid;
+      min-height: 100svh;
+      align-content: center;
+      justify-items: center;
+      gap: 1.15rem;
+      padding: clamp(1rem, 4vw, 2.75rem);
+    }
+
+    .panel {
+      width: min(100%, 40rem);
+      overflow: hidden;
+      container-type: inline-size;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 22%, #f8fcff 0%, var(--paper) 58%, #e6f0f8 100%);
+      border: 1px solid #a3bed3;
+      border-radius: 50% 50% 0 0 / clamp(8rem, 34vw, 19rem) clamp(8rem, 34vw, 19rem) 0 0;
+      box-shadow: 0 22px 60px #193d6020;
+      padding: clamp(.45rem, 1.4vw, .7rem);
+    }
+
+    .frame {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      min-height: 33rem;
+      padding: clamp(7.1rem, 25cqw, 10.75rem) clamp(.55rem, 4.5cqw, 2rem) clamp(2rem, 7cqw, 3.6rem);
+      border: 1px solid var(--frame);
+      border-radius: 50% 50% 0 0 / clamp(7.5rem, 33vw, 18.5rem) clamp(7.5rem, 33vw, 18.5rem) 0 0;
+    }
+
+    .eyebrow, .button, .count-label {
+      font-family: var(--sans);
+      font-size: .69rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow { color: var(--muted); }
+    .headline { margin: clamp(.8rem, 3cqw, 1.3rem) 0 0; font-weight: 500; }
+    .headline span {
+      display: block;
+      font-size: clamp(1.65rem, 9.8cqw, 4.05rem);
+      letter-spacing: .035em;
+      line-height: .98;
+      text-transform: uppercase;
+    }
+
+    .headline em {
+      display: block;
+      margin: .07em .04em 0 0;
+      font-size: clamp(4.6rem, 21cqw, 8rem);
+      font-weight: 500;
+      line-height: .76;
+    }
+
+    .heartbeat {
+      display: block;
+      width: min(67%, 16rem);
+      height: auto;
+      margin: .55rem 0 1.45rem;
+      overflow: visible;
+    }
+
+    .occasion { font-size: clamp(1.25rem, 5cqw, 2rem); line-height: 1.15; }
+    .stamp { margin: .45rem 0 1.4rem; color: var(--muted); font-size: 1.12rem; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      min-height: 44px;
+      padding: .72rem 1.1rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #f8fcff;
+      letter-spacing: .13em;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .button:hover { background: #285171; }
+    .button:focus-visible { outline-color: var(--ink); }
+    .button.secondary { background: transparent; color: var(--ink); }
+    .button.secondary:hover { background: #dcebf7; }
+    .button span { font-size: 1rem; line-height: 1; }
+
+    .date { font-size: clamp(1.25rem, 5.8cqw, 2.35rem); line-height: 1.1; }
+    .time { margin-top: .12rem; font-size: clamp(1.12rem, 4.3cqw, 1.65rem); letter-spacing: .1em; }
+    .rule { width: 3rem; height: 1px; margin: 1rem auto; border: 0; background: var(--rule); }
+    .venue { font-size: clamp(1.35rem, 6.6cqw, 2.65rem); line-height: 1.06; letter-spacing: .09em; text-transform: uppercase; }
+    .house { margin: .16rem 0 .6rem; font-size: clamp(1.2rem, 4.9cqw, 1.9rem); }
+    .detail-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .48rem;
+      min-height: 44px;
+      font-size: clamp(1.15rem, 4.7cqw, 1.65rem);
+      text-underline-offset: .23em;
+    }
+
+    .detail-link:hover { color: #345f81; }
+    .pin { width: .85em; height: auto; flex: none; }
+    .phone { font-variant-numeric: lining-nums tabular-nums; letter-spacing: .065em; }
+    .after-details { margin-top: .9rem; }
+
+    .count-title { margin: .45rem 0 1.15rem; font-size: clamp(2.2rem, 10.5cqw, 4.25rem); font-weight: 500; line-height: .94; }
+    .count-title em { display: block; font-weight: 500; }
+    .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 24rem); margin: .35rem 0 1.3rem; }
+    .countdown > div + div { border-left: 1px solid #a4bcd0; }
+    .countdown strong { display: block; font-size: clamp(1.42rem, 8.3cqw, 3.1rem); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
+    .count-label { font-size: clamp(.51rem, 1.9cqw, .65rem); letter-spacing: .09em; color: var(--muted); }
+    .count-status { margin: .25rem 0 1.45rem; font-size: 1.32rem; }
+    .count-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
+
+    .steps { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(.6rem, 3vw, 1.35rem); }
+    .steps a {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      min-height: 36px;
+      padding: 0 .14rem;
+      color: var(--muted);
+      font: 500 .69rem/1.2 var(--sans);
+      text-decoration: none;
+    }
+
+    .steps a::before { content: ""; width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; }
+    .steps a[aria-current="step"] { color: var(--ink); font-weight: 700; }
+    .steps a[aria-current="step"]::before { background: currentColor; }
+    .steps a:hover { text-decoration: underline; }
+
+    @media (max-width: 360px) {
+      main { padding-inline: .65rem; }
+      .panel { padding: .36rem; }
+      .frame { min-height: 0; padding-top: 6.8rem; }
+    }
+
+    @media (min-width: 650px) and (max-height: 870px) {
+      .frame { min-height: 0; padding-top: 7.7rem; padding-bottom: 2rem; }
+      .headline em { font-size: clamp(4.6rem, 17cqw, 6.3rem); }
+      .heartbeat { margin-bottom: 1.05rem; }
+      .rule { margin-block: .67rem; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .panel[data-revealed] .frame > * { animation: arrive .48s ease-out both; }
+      @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel" id="welcome" aria-labelledby="welcome-title">
+      <div class="frame">
+        <p class="eyebrow">You’re invited to my</p>
+        <h1 class="headline" id="welcome-title" tabindex="-1"><span>Graduation</span> <em>Lunch</em></h1>
+        <svg class="heartbeat" viewBox="0 0 408 54" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 16c73 34 118 12 160 13l5-7 8 13 8-29 5 45 7-28 5 11 5-5c52-3 94 27 173-6"/>
+          <circle cx="390" cy="19" r="13"/><circle cx="390" cy="19" r="7" stroke-width="1.4"/><circle cx="390" cy="19" r="3.7" fill="currentColor" stroke="none"/>
+        </svg>
+        <p class="occasion">Celebrating my medical graduation</p>
+        <p class="stamp"><time datetime="2026-12-11">Friday, 11 December 2026</time></p>
+        <a class="button" href="#invitation">Open the invitation <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="panel" id="invitation" aria-labelledby="invitation-title">
+      <div class="frame">
+        <p class="eyebrow">You’re invited to my</p>
+        <h2 class="headline" id="invitation-title" tabindex="-1"><span>Graduation</span> <em>Lunch</em></h2>
+        <svg class="heartbeat" viewBox="0 0 408 54" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 16c73 34 118 12 160 13l5-7 8 13 8-29 5 45 7-28 5 11 5-5c52-3 94 27 173-6"/>
+          <circle cx="390" cy="19" r="13"/><circle cx="390" cy="19" r="7" stroke-width="1.4"/><circle cx="390" cy="19" r="3.7" fill="currentColor" stroke="none"/>
+        </svg>
+        <p class="date"><time datetime="2026-12-11T13:00:00+03:00" id="event-time">Friday, 11th December</time></p>
+        <p class="time">1 PM</p>
+        <hr class="rule">
+        <p class="venue">Runda Ridge</p>
+        <p class="house">Hse 101</p>
+        <a class="detail-link" href="https://maps.app.goo.gl/5s4yNyZZzjY7QNtMA" target="_blank" rel="noopener noreferrer">Get Directions
+          <svg class="pin" viewBox="0 0 22 29" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M11 28C8 23 2 15 2 10a9 9 0 1 1 18 0c0 5-6 13-9 18Z"/><circle cx="11" cy="10" r="3.2" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <hr class="rule">
+        <p class="eyebrow">RSVP</p>
+        <a class="detail-link phone" href="tel:+254704241557">0704 241 557</a>
+        <a class="button secondary after-details" href="#countdown">See the countdown <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="panel" id="countdown" aria-labelledby="countdown-title">
+      <div class="frame">
+        <p class="eyebrow">Friday, 11 December 2026</p>
+        <h2 class="count-title" id="countdown-title" tabindex="-1">See you <em>at lunch.</em></h2>
+        <div class="countdown" role="timer" aria-label="Time until the graduation lunch" hidden>
+          <div><strong data-unit="days">00</strong><span class="count-label">Days</span></div>
+          <div><strong data-unit="hours">00</strong><span class="count-label">Hours</span></div>
+          <div><strong data-unit="minutes">00</strong><span class="count-label">Minutes</span></div>
+          <div><strong data-unit="seconds">00</strong><span class="count-label">Seconds</span></div>
+        </div>
+        <p class="count-status" role="status" hidden></p>
+        <div class="count-actions">
+          <a class="button" href="tel:+254704241557">Call to RSVP</a>
+          <a class="button secondary" href="#invitation">Back to the invitation</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="steps" aria-label="Invitation sections">
+      <a href="#welcome">Welcome</a>
+      <a href="#invitation">Invitation</a>
+      <a href="#countdown">Countdown</a>
+    </nav>
+  </main>
+
+  <script>
+    const panels = Array.from(document.querySelectorAll('.panel'));
+    const stepLinks = document.querySelectorAll('.steps a');
+
+    function revealPanel({ focus = false } = {}) {
+      const active = panels.find((panel) => `#${panel.id}` === window.location.hash) || panels[0];
+
+      for (const panel of panels) {
+        panel.hidden = panel !== active;
+        panel.toggleAttribute('data-revealed', panel === active);
+      }
+
+      for (const link of stepLinks) {
+        if (link.hash === `#${active.id}`) {
+          link.setAttribute('aria-current', 'step');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+
+      if (focus) {
+        active.querySelector('h1, h2').focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+    }
+
+    revealPanel();
+    window.addEventListener('hashchange', () => revealPanel({ focus: true }));
+
+    const eventTime = Date.parse(document.getElementById('event-time').dateTime);
+    const endOfEventDay = Date.parse('2026-12-12T00:00:00+03:00');
+    const timer = document.querySelector('.countdown');
+    const status = document.querySelector('.count-status');
+    const numbers = Array.from(timer.querySelectorAll('[data-unit]'));
+
+    function updateCountdown() {
+      const now = Date.now();
+      const remaining = Math.max(0, Math.ceil((eventTime - now) / 1000));
+      timer.hidden = remaining === 0;
+      status.hidden = remaining > 0;
+
+      if (remaining === 0) {
+        const message = now < endOfEventDay ? 'It’s graduation day!' : 'Thank you for celebrating with me.';
+        if (status.textContent !== message) status.textContent = message;
+        return;
+      }
+
+      const units = [
+        Math.floor(remaining / 86400),
+        Math.floor(remaining / 3600) % 24,
+        Math.floor(remaining / 60) % 60,
+        remaining % 60,
+      ];
+
+      numbers.forEach((number, index) => {
+        const value = String(units[index]).padStart(2, '0');
+        if (number.textContent !== value) number.textContent = value;
+      });
+    }
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
