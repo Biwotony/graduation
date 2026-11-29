@@ -189,9 +189,9 @@
       pointer-events: none;
     }
 
-    .confetti-piece { position: absolute; width: 9px; height: 14px; }
-    .confetti-piece:nth-child(3n) { width: 11px; height: 11px; border-radius: 50%; }
-    .confetti-piece:nth-child(4n) { width: 6px; height: 16px; border-radius: 2px; }
+    .confetti-piece { position: absolute; width: 12px; height: 19px; }
+    .confetti-piece:nth-child(3n) { width: 15px; height: 15px; border-radius: 50%; }
+    .confetti-piece:nth-child(4n) { width: 8px; height: 22px; border-radius: 2px; }
 
     @media (max-width: 360px) {
       main { padding-inline: .65rem; }
@@ -319,7 +319,7 @@
       const startY = Math.max(70, top + Math.min(170, width * .36));
       const spread = Math.min(window.innerWidth / 2 - 16, width * .63);
       const rise = Math.min(135, width * .31);
-      const particleCount = staticConfetti ? 30 : 70;
+      const particleCount = staticConfetti ? 42 : 120;
 
       for (let index = 0; index < particleCount; index += 1) {
         const side = index % 2 === 0 ? -1 : 1;
@@ -343,13 +343,13 @@
         confetti.append(piece);
         const drift = endX - startX;
         const lift = Math.min(startY - 12, rise * (.38 + Math.random() * .62));
-        const fall = 155 + Math.random() * 270;
+        const fall = 230 + Math.random() * 310;
         const flight = piece.animate([
           { transform: 'translate(0, 0) scale(.55)', opacity: 0 },
           { transform: `translate(${drift * .72}px, ${-lift}px) rotate(${spin * .3}deg)`, opacity: 1, offset: .24 },
-          { transform: `translate(${drift * .92}px, ${fall * .34}px) rotate(${spin * .7}deg)`, opacity: 1, offset: .68 },
+          { transform: `translate(${drift * .92}px, ${fall * .46}px) rotate(${spin * .7}deg)`, opacity: 1, offset: .72 },
           { transform: `translate(${drift}px, ${fall}px) rotate(${spin}deg)`, opacity: 0 },
-        ], { duration: 2300 + Math.random() * 800, delay: 130 + Math.random() * 300, fill: 'backwards' });
+        ], { duration: 3600 + Math.random() * 800, delay: 130 + Math.random() * 370, fill: 'backwards' });
         flight.onfinish = () => piece.remove();
       }
 
