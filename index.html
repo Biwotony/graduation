@@ -193,23 +193,6 @@
     .confetti-piece:nth-child(3n) { width: 11px; height: 11px; border-radius: 50%; }
     .confetti-piece:nth-child(4n) { width: 6px; height: 16px; border-radius: 2px; }
 
-    .steps { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(.6rem, 3vw, 1.35rem); }
-    .steps a {
-      display: inline-flex;
-      align-items: center;
-      gap: .3rem;
-      min-height: 36px;
-      padding: 0 .14rem;
-      color: var(--muted);
-      font: 500 .69rem/1.2 var(--sans);
-      text-decoration: none;
-    }
-
-    .steps a::before { content: ""; width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; }
-    .steps a[aria-current="step"] { color: var(--ink); font-weight: 700; }
-    .steps a[aria-current="step"]::before { background: currentColor; }
-    .steps a:hover { text-decoration: underline; }
-
     @media (max-width: 360px) {
       main { padding-inline: .65rem; }
       .panel { padding: .36rem; }
@@ -309,17 +292,11 @@
       </div>
     </section>
 
-    <nav class="steps" aria-label="Invitation sections">
-      <a href="#welcome">Introduction</a>
-      <a href="#invitation">Invitation</a>
-      <a href="#countdown">Countdown</a>
-    </nav>
   </main>
   <div class="confetti" aria-hidden="true"></div>
 
   <script>
     const panels = Array.from(document.querySelectorAll('.panel'));
-    const stepLinks = document.querySelectorAll('.steps a');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const confetti = document.querySelector('.confetti');
     const celebrateButtons = document.querySelectorAll('.celebrate-action');
@@ -388,14 +365,6 @@
       for (const panel of panels) {
         panel.hidden = panel !== active;
         panel.toggleAttribute('data-revealed', panel === active);
-      }
-
-      for (const link of stepLinks) {
-        if (link.hash === `#${active.id}`) {
-          link.setAttribute('aria-current', 'step');
-        } else {
-          link.removeAttribute('aria-current');
-        }
       }
 
       if (focus) {
