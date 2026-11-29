@@ -92,7 +92,7 @@
       line-height: .76;
     }
 
-    .gown {
+    .graduation-cap {
       position: absolute;
       top: clamp(2.55rem, 10cqw, 4rem);
       left: 50%;
@@ -111,7 +111,12 @@
     }
 
     .class-line { font-size: clamp(.58rem, 1.65cqw, .66rem); letter-spacing: .19em; }
+    .intro-title { margin: .7rem 0 .15rem; font-size: clamp(1.8rem, 7.8cqw, 3.15rem); font-weight: 500; line-height: .96; }
+    .intro-title em { display: block; margin-top: .1em; font-size: clamp(2.55rem, 14.6cqw, 6.15rem); font-weight: 500; white-space: nowrap; }
+    .intro-story { display: grid; gap: .7em; width: min(100%, 27rem); font-size: clamp(1.12rem, 4.85cqw, 1.39rem); line-height: 1.38; }
+    #welcome .heartbeat { width: min(60%, 12.75rem); margin-bottom: 1rem; }
     .stamp { margin: .6rem 0 1.4rem; color: var(--muted); font-size: 1.12rem; }
+    #welcome .stamp { margin-top: .95rem; }
 
     .button {
       display: inline-flex;
@@ -220,7 +225,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       .panel[data-revealed] .frame > * { animation: arrive .45s ease-out both; }
-      .panel[data-revealed] .headline { animation-delay: 40ms; }
+      .panel[data-revealed] :is(.headline, .intro-title) { animation-delay: 40ms; }
       .panel[data-revealed] .heartbeat ~ * { animation-delay: 110ms; }
       .panel[data-revealed] .heartbeat-trace {
         stroke-dasharray: 1;
@@ -239,13 +244,16 @@
   <main>
     <section class="panel" id="welcome" aria-labelledby="welcome-title">
       <div class="frame">
-        <p class="eyebrow">You’re invited to my</p>
-        <h1 class="headline" id="welcome-title" tabindex="-1"><span>Graduation</span> <em>Lunch</em></h1>
+        <p class="eyebrow class-line">Medicine · Class of 2026</p>
+        <h1 class="intro-title" id="welcome-title" tabindex="-1">I have <em>good news.</em></h1>
         <svg class="heartbeat" viewBox="0 0 408 54" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path class="heartbeat-trace" pathLength="1" d="M2 16c73 34 118 12 160 13l5-7 8 13 8-29 5 45 7-28 5 11 5-5c52-3 94 27 173-6"/>
           <circle cx="390" cy="19" r="13"/><circle cx="390" cy="19" r="7" stroke-width="1.4"/><circle cx="390" cy="19" r="3.7" fill="currentColor" stroke="none"/>
         </svg>
-        <p class="eyebrow class-line">Medicine · Class of 2026</p>
+        <div class="intro-story">
+          <p>Becoming a doctor once felt a long way off. Now I’m graduating, and I’d love to celebrate with you.</p>
+          <p>Join me for lunch. Having you there would mean a lot to me.</p>
+        </div>
         <p class="stamp"><time datetime="2026-12-11">Friday, 11 December 2026</time></p>
         <a class="button" href="#invitation">Open the invitation <span aria-hidden="true">↗</span></a>
       </div>
@@ -253,10 +261,12 @@
 
     <section class="panel" id="invitation" aria-labelledby="invitation-title">
       <div class="frame">
-        <svg class="gown" viewBox="0 0 68 62" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path fill="#d9e9f6" d="M24 9l-11 7L3 40l12 6 7-13-3 26h30l-3-26 7 13 12-6-10-24-11-7-10 5z"/>
-          <path fill="#accce4" d="M24 9l10 5 10-5-4 12-6 8-6-8z"/>
-          <path d="M34 29v30M27 31l-3 28m17-28 3 28M6 35l11 6m34 0 11-6"/>
+        <svg class="graduation-cap" viewBox="0 0 68 52" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path fill="#accce4" d="M16 25v12c11 8 25 8 36 0V25"/>
+          <path fill="#d9e9f6" d="M3 22L34 9l31 13-31 13z"/>
+          <path d="M34 22l23 6v13"/>
+          <path fill="#accce4" d="M57 40c-2 1-3 4-3 7h6c0-3-1-6-3-7z"/>
+          <circle cx="34" cy="22" r="1.7" fill="currentColor" stroke="none"/>
         </svg>
         <p class="eyebrow">You’re invited to my</p>
         <h2 class="headline" id="invitation-title" tabindex="-1"><span>Graduation</span> <em>Lunch</em></h2>
@@ -300,7 +310,7 @@
     </section>
 
     <nav class="steps" aria-label="Invitation sections">
-      <a href="#welcome">Welcome</a>
+      <a href="#welcome">Introduction</a>
       <a href="#invitation">Invitation</a>
       <a href="#countdown">Countdown</a>
     </nav>
